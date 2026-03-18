@@ -194,6 +194,11 @@ testScripts = [
     'uap_output_provenance.py',
     'uap_swap.py',
     'uap_marketplace_attacks.py',
+    'pqc_carrier_validation.py',
+    'pqc_verify_commitment_test.py',
+    'pqc_testnet_checkpoint_scan_test.py',
+    'pqc_rpc_generate_commitment_test.py',
+    'pqc_send_rpc.py',
 ]
 if ENABLE_ZMQ:
     testScripts.append('zmq_test.py')
@@ -201,6 +206,7 @@ if ENABLE_ZMQ:
 testScriptsExt = [
     # vv Tests less than 20m vv
     'smartfees.py',
+    'pqc_testnet_checkpoint_scan.py',
     # vv Tests less than 5m vv
     'maxuploadtarget.py',
     'mempool_packages.py',

@@ -125,6 +125,7 @@ BITCOIN_CORE_H = \
   policy/fees.h \
   policy/policy.h \
   policy/rbf.h \
+  pqc/pqc_commitment.h \
   pow.h \
   primitives/block.h \
   primitives/pureheader.h \
@@ -341,6 +342,7 @@ libwhippet_common_a_SOURCES = \
   keystore.cpp \
   netaddress.cpp \
   netbase.cpp \
+  pqc/pqc_commitment.cpp \
   primitives/block.cpp \
   primitives/pureheader.cpp \
   primitives/transaction.cpp \
@@ -415,7 +417,11 @@ whippetd_LDADD = \
   $(LIBMEMENV) \
   $(LIBSECP256K1)
 
-whippetd_LDADD += $(BOOST_LIBS) $(BDB_LIBS) $(SSL_LIBS) $(CRYPTO_LIBS) $(MINIUPNPC_LIBS) $(EVENT_PTHREADS_LIBS) $(EVENT_LIBS) $(ZMQ_LIBS)
+whippetd_LDADD += $(BOOST_LIBS) $(BDB_LIBS)
+if ENABLE_LIBOQS
+whippetd_LDADD += $(LIBOQS_LIBS)
+endif
+whippetd_LDADD += $(SSL_LIBS) $(CRYPTO_LIBS) $(MINIUPNPC_LIBS) $(EVENT_PTHREADS_LIBS) $(EVENT_LIBS) $(ZMQ_LIBS)
 
 # bitcoin-cli binary #
 whippet_cli_SOURCES = bitcoin-cli.cpp
@@ -454,7 +460,11 @@ whippet_tx_LDADD = \
   $(LIBWHTCOIN_CRYPTO) \
   $(LIBSECP256K1)
 
-whippet_tx_LDADD += $(BOOST_LIBS) $(CRYPTO_LIBS)
+whippet_tx_LDADD += $(BOOST_LIBS)
+if ENABLE_LIBOQS
+whippet_tx_LDADD += $(LIBOQS_LIBS)
+endif
+whippet_tx_LDADD += $(CRYPTO_LIBS)
 #
 
 # bitcoinconsensus library #

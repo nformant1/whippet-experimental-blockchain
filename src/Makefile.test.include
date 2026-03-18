@@ -120,6 +120,7 @@ BITCOIN_TESTS =\
   test/netbase_tests.cpp \
   test/pmt_tests.cpp \
   test/policyestimator_tests.cpp \
+  test/pqc_commitment_tests.cpp \
   test/pow_tests.cpp \
   test/timing_tests.cpp \
   test/prevector_tests.cpp \
@@ -172,7 +173,11 @@ if ENABLE_WALLET
 test_test_whippet_LDADD += $(LIBWHTCOIN_WALLET)
 endif
 
-test_test_whippet_LDADD += $(LIBWHTCOIN_CONSENSUS) $(BDB_LIBS) $(SSL_LIBS) $(CRYPTO_LIBS) $(MINIUPNPC_LIBS)
+test_test_whippet_LDADD += $(LIBWHTCOIN_CONSENSUS) $(BDB_LIBS)
+if ENABLE_LIBOQS
+test_test_whippet_LDADD += $(LIBOQS_LIBS)
+endif
+test_test_whippet_LDADD += $(SSL_LIBS) $(CRYPTO_LIBS) $(MINIUPNPC_LIBS)
 test_test_whippet_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS) -static
 
 if ENABLE_ZMQ
@@ -207,7 +212,11 @@ test_test_whippet_fuzzy_LDADD = \
   $(LIBWHTCOIN_CRYPTO) \
   $(LIBSECP256K1)
 
-test_test_whippet_fuzzy_LDADD += $(BOOST_LIBS) $(CRYPTO_LIBS)
+test_test_whippet_fuzzy_LDADD += $(BOOST_LIBS)
+if ENABLE_LIBOQS
+test_test_whippet_fuzzy_LDADD += $(LIBOQS_LIBS)
+endif
+test_test_whippet_fuzzy_LDADD += $(CRYPTO_LIBS)
 #
 
 nodist_test_test_whippet_SOURCES = $(GENERATED_TEST_FILES)
