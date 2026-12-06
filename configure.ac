@@ -963,7 +963,7 @@ fi
 
 dnl liboqs support (--with-liboqs or --with-liboqs-raccoon)
 if test "x$use_liboqs" = "xyes"; then
-  DOGECOIN_REQUIRE_EXPERIMENTAL
+  WHTCOIN_REQUIRE_EXPERIMENTAL
   if test "x$liboqs_found" != "xyes"; then
     AC_MSG_ERROR([liboqs support requested but liboqs was not found])
   fi

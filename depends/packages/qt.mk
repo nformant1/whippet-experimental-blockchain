@@ -172,6 +172,8 @@ endef
 
 
 define $(package)_preprocess_cmds
+  sed -i.old 's/^#  if defined(Q_CC_MINGW) || (defined(Q_CC_MSVC) \&\& (_MSC_VER < 1700 || WINVER <= 0x0601))/#  if (defined(Q_CC_MINGW) \&\& __MINGW64_VERSION_MAJOR < 8) || (defined(Q_CC_MSVC) \&\& (_MSC_VER < 1700 || WINVER <= 0x0601))/' qtbase/src/corelib/io/qfilesystemengine_win.cpp && \
+  for f in qtbase/src/corelib/tools/qdatetime.h qtbase/src/corelib/tools/qlocale_p.h qtbase/src/corelib/tools/qtimezoneprivate_p.h qtbase/src/corelib/global/qnumeric_p.h qtbase/src/corelib/tools/qbytearraymatcher.h; do grep -q '<limits>' $$$$f || sed -i.old '0,/^#include/s//#include <limits>\n#include/' $$$$f; done && \
   sed -i.old "s|updateqm.commands = \$$$$\$$$$LRELEASE|updateqm.commands = $($(package)_extract_dir)/qttools/bin/lrelease|" qttranslations/translations/translations.pro && \
   sed -i.old "/updateqm.depends =/d" qttranslations/translations/translations.pro && \
   sed -i.old "s/src_plugins.depends = src_sql src_xml src_network/src_plugins.depends = src_xml src_network/" qtbase/src/src.pro && \
