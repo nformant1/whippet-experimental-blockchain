@@ -2,8 +2,8 @@ package=liboqs
 
 # Cross-compile support: tell CMake about the depends host toolchain.
 $(package)_cmake_opts=-DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_LIBDIR=lib -DOQS_DIST_BUILD=ON -DOQS_BUILD_ONLY_LIB=ON -DOQS_USE_OPENSSL=OFF -DBUILD_SHARED_LIBS=OFF
-$(package)_cmake_opts+=-DCMAKE_C_COMPILER="$(host_CC)" -DCMAKE_AR=$(host_AR) -DCMAKE_RANLIB=$(host_RANLIB)
-$(package)_cmake_opts_mingw32=-DCMAKE_SYSTEM_NAME=Windows -DCMAKE_SYSTEM_PROCESSOR=$(host_arch) -DCMAKE_RC_COMPILER=$(host_toolchain)windres
+$(package)_cmake_opts+=-DCMAKE_C_COMPILER="$(shell command -v $(firstword $(host_CC)))"
+$(package)_cmake_opts_mingw32=-DCMAKE_SYSTEM_NAME=Windows -DCMAKE_SYSTEM_PROCESSOR=$(host_arch)
 $(package)_cmake_opts_darwin=-DCMAKE_SYSTEM_NAME=Darwin
 
 ifneq ($(LIBOQS_RACCOON),)
